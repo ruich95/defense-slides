@@ -578,11 +578,11 @@ def add_speaker_notes(entries):
             raise ValueError(f'{source}: P{number} must have exactly {steps} rehearsal rows')
         notes = []
         for state, row in enumerate(rows, 1):
-            for field in ('speech', 'cue', 'evidence'):
+            for field in ('cue', 'evidence'):
                 value = row.get(field) if isinstance(row, dict) else None
                 if not isinstance(value, str) or not value.strip():
                     raise ValueError(f'{source}: P{number}.{state} requires nonempty {field}')
-            notes.append(f"Spoken text\n{row['speech']}\n\nPointing cue\n{row['cue']}"
+            notes.append(f"Pointing cue\n{row['cue']}"
                          f"\n\nSource\n{row['evidence']}")
         entry['speakerNotes'] = notes
 
